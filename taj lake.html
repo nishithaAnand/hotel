@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAJ LAKE HOTEL</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f8f6f0;
+    color:#333;
+}
+
+header{
+    background:#111;
+    color:white;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:28px;
+    letter-spacing:3px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:10px;
+    cursor:pointer;
+}
+
+nav a:hover{
+    color:#d4af37;
+}
+
+.page{
+    display:none;
+    min-height:75vh;
+}
+
+.page.active{
+    display:block;
+}
+
+/* HOME PAGE */
+
+.hero{
+    height:550px;
+    background:
+    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1571896349842-33c89424de2d");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    background:#d4af37;
+    color:black;
+    padding:14px 25px;
+    border:none;
+    border-radius:5px;
+    text-decoration:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.welcome{
+    padding:60px 10%;
+    text-align:center;
+    line-height:2;
+}
+
+/* SERVICES PAGE */
+
+.page-title{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:65px 20px;
+}
+
+.page-title h1{
+    color:#d4af37;
+    margin-bottom:15px;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    padding:60px 8%;
+}
+
+.service-card{
+    background:white;
+    padding:40px 20px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 4px 15px #0002;
+    border-bottom:4px solid #d4af37;
+}
+
+.service-card h2{
+    color:#a17c20;
+    margin-bottom:15px;
+}
+
+/* ABOUT PAGE */
+
+.about{
+    padding:70px 12%;
+    text-align:center;
+    line-height:2;
+}
+
+.about h2{
+    color:#a17c20;
+    margin:25px 0 10px;
+}
+
+/* LOGIN PAGE */
+
+.login-section{
+    min-height:550px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#eee8dc;
+    padding:30px;
+}
+
+.login-box{
+    background:white;
+    width:380px;
+    padding:40px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 5px 20px #0002;
+}
+
+.login-box h1{
+    color:#b18a28;
+    margin-bottom:15px;
+}
+
+.login-box input{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.login-box button{
+    width:100%;
+    padding:14px;
+    background:#b18a28;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:17px;
+}
+
+#message{
+    margin-top:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav{
+        text-align:center;
+    }
+
+    nav a{
+        display:inline-block;
+        margin:8px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .services{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h2 class="logo">TAJ LAKE</h2>
+
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('services')">Services</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('login')">Login</a>
+    </nav>
+</header>
+
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+        <div>
+            <h1>WELCOME TO TAJ LAKE</h1>
+            <p>Experience Luxury, Comfort & Beautiful Memories</p>
+            <button class="btn" onclick="showPage('services')">
+                Explore Services
+            </button>
+        </div>
+    </div>
+
+    <div class="welcome">
+        <h1>Welcome To Our Hotel</h1>
+
+        <p>
+        Enjoy a wonderful stay with luxury rooms,
+        delicious food and excellent hospitality.
+        Make your holiday unforgettable with TAJ LAKE.
+        </p>
+
+        <button class="btn" onclick="showPage('about')">
+            Read More
+        </button>
+    </div>
+
+</section>
+
+
+<!-- SERVICES PAGE -->
+
+<section id="services" class="page">
+
+    <div class="page-title">
+        <h1>OUR SERVICES</h1>
+        <p>Enjoy Our Premium Hotel Services</p>
+    </div>
+
+    <div class="services">
+
+        <div class="service-card">
+            <h2>Luxury Rooms</h2>
+            <p>Comfortable and beautiful rooms for your stay.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>Restaurant</h2>
+            <p>Enjoy delicious foods and special dishes.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>Swimming Pool</h2>
+            <p>Relax and enjoy our beautiful swimming pool.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>Spa & Wellness</h2>
+            <p>Refresh your mind and body with our spa.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>Room Service</h2>
+            <p>24/7 room service for your convenience.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>Free Wi-Fi</h2>
+            <p>Enjoy high-speed internet access.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT PAGE -->
+
+<section id="about" class="page">
+
+    <div class="page-title">
+        <h1>ABOUT US</h1>
+        <p>Know More About TAJ LAKE</p>
+    </div>
+
+    <div class="about">
+
+        <h2>Who We Are</h2>
+
+        <p>
+        TAJ LAKE is a luxury hotel designed to provide
+        guests with a comfortable and memorable experience.
+        Our hotel offers beautiful rooms, quality food,
+        friendly staff and excellent customer service.
+        </p>
+
+        <h2>Our Mission</h2>
+
+        <p>
+        Our mission is to provide the best hospitality
+        and make every guest feel special.
+        </p>
+
+        <h2>Our Vision</h2>
+
+        <p>
+        To become a trusted hotel known for luxury,
+        quality and customer satisfaction.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- LOGIN PAGE -->
+
+<section id="login" class="page">
+
+    <div class="page-title">
+        <h1>LOGIN</h1>
+        <p>Welcome Back To TAJ LAKE</p>
+    </div>
+
+    <div class="login-section">
+
+        <div class="login-box">
+
+            <h1>LOGIN</h1>
+
+            <p>Enter Your Details</p>
+
+            <form id="loginForm">
+
+                <input type="email"
+                id="email"
+                placeholder="Enter Email"
+                required>
+
+                <input type="password"
+                id="password"
+                placeholder="Enter Password"
+                required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 TAJ LAKE Hotel. All Rights Reserved.</p>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function showPage(pageName){
+
+    let pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page){
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageName).classList.add("active");
+
+    window.scrollTo(0,0);
+}
+
+
+document.getElementById("loginForm")
+.addEventListener("submit",function(event){
+
+    event.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let message = document.getElementById("message");
+
+    if(email !== "" && password !== ""){
+
+        message.style.color = "green";
+
+        message.innerHTML =
+        "Login Form Submitted Successfully!";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+

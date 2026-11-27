@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taj Lake Hotel Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f5f5;
+}
+
+/* NAVBAR */
+header {
+    background: #172d2b;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h2 {
+    color: #d6b56d;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #d6b56d;
+}
+
+/* HOME */
+.hero {
+    height: 550px;
+    background:
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1571896349842-33c89424de2d")
+    center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: #d6b56d;
+    color: black;
+    padding: 14px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* ABOUT */
+.about {
+    padding: 70px 10%;
+    text-align: center;
+    background: white;
+}
+
+h1, h2 {
+    margin-bottom: 20px;
+}
+
+.about h1, .rooms h1 {
+    color: #172d2b;
+}
+
+.about p {
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
+}
+
+.about ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.about li {
+    padding: 8px;
+}
+
+/* ROOMS */
+.rooms {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.room-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.room-card {
+    background: white;
+    padding: 35px;
+    width: 250px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px #ccc;
+}
+
+.room-card p {
+    margin: 20px 0;
+}
+
+button {
+    background: #172d2b;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d6b56d;
+    color: black;
+}
+
+/* LOGIN */
+.login {
+    padding: 70px 20px;
+    display: flex;
+    justify-content: center;
+    background: #e9e6dc;
+}
+
+.login-box {
+    background: white;
+    padding: 40px;
+    width: 350px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px #bbb;
+}
+
+.login-box h1 {
+    color: #172d2b;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.login-box button {
+    width: 100%;
+}
+
+#message {
+    margin-top: 15px;
+}
+
+/* FOOTER */
+footer {
+    background: #172d2b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .room-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <h2>TAJ LAKE HOTEL</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#login">Login</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="hero">
+    <div>
+        <h1>Welcome to Taj Lake Hotel</h1>
+        <p>Experience Luxury and Royal Hospitality</p>
+        <a href="#rooms" class="btn">Explore Rooms</a>
+    </div>
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="about" class="about">
+    <h1>About Our Hotel</h1>
+
+    <p>
+        Welcome to Taj Lake Hotel. Our hotel offers
+        a beautiful luxury experience with comfortable
+        rooms, delicious food and wonderful lake views.
+        Our aim is to provide the best hospitality
+        and unforgettable memories to our guests.
+    </p>
+
+    <h2 style="margin-top:30px;">Our Facilities</h2>
+
+    <ul>
+        <li>Luxury Rooms</li>
+        <li>Swimming Pool</li>
+        <li>Restaurant</li>
+        <li>Free Wi-Fi</li>
+        <li>24/7 Room Service</li>
+    </ul>
+</section>
+
+<!-- ROOMS PAGE -->
+<section id="rooms" class="rooms">
+    <h1>Our Rooms</h1>
+
+    <div class="room-container">
+
+        <div class="room-card">
+            <h2>Deluxe Room</h2>
+            <p>₹5,000 / Night</p>
+            <button onclick="bookRoom('Deluxe Room')">
+                Book Now
+            </button>
+        </div>
+
+        <div class="room-card">
+            <h2>Luxury Room</h2>
+            <p>₹8,000 / Night</p>
+            <button onclick="bookRoom('Luxury Room')">
+                Book Now
+            </button>
+        </div>
+
+        <div class="room-card">
+            <h2>Suite Room</h2>
+            <p>₹12,000 / Night</p>
+            <button onclick="bookRoom('Suite Room')">
+                Book Now
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="login">
+
+    <div class="login-box">
+
+        <h1>Login</h1>
+
+        <form onsubmit="return loginUser(event)">
+
+            <input type="email"
+                   id="email"
+                   placeholder="Enter Email"
+                   required>
+
+            <input type="password"
+                   id="password"
+                   placeholder="Enter Password"
+                   required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Taj Lake Hotel | All Rights Reserved</p>
+    <p>Contact: tajlakehotel@gmail.com</p>
+</footer>
+
+<script>
+
+// LOGIN FUNCTION
+function loginUser(event) {
+
+    event.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let message = document.getElementById("message");
+
+    if (email && password.length >= 6) {
+
+        message.style.color = "green";
+
+        message.innerHTML =
+        "Login Successful! Welcome to Taj Lake Hotel.";
+
+    } else {
+
+        message.style.color = "red";
+
+        message.innerHTML =
+        "Please enter valid details.";
+
+    }
+
+    return false;
+}
+
+// ROOM BOOKING FUNCTION
+function bookRoom(roomName) {
+
+    alert(
+        "You selected: " + roomName +
+        "\nThank you for choosing Taj Lake Hotel!"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
